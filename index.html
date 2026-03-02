@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador Bonitinho</title>
+    <style>
+        /* Fonte fofa do Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(145deg, #f9e3e3 0%, #ffe6d5 100%);
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 2.5rem 3rem;
+            border-radius: 60px 20px 60px 20px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.1), 0 0 0 2px #fff9 inset;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-weight: 600;
+            font-size: 2.5rem;
+            color: #a17c6b;
+            margin: 0 0 1rem 0;
+            text-shadow: 2px 2px 0 #fff3;
+        }
+
+        .contador {
+            font-size: 5.5rem;
+            font-weight: 600;
+            color: #7b5e4f;
+            background: #fff2e9;
+            padding: 0.5rem 1.5rem;
+            border-radius: 80px;
+            display: inline-block;
+            min-width: 150px;
+            box-shadow: inset 0 -5px 0 #dbb9a7, 0 10px 20px rgba(160, 100, 80, 0.2);
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .botoes {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            background: #ffe2d4;
+            color: #6d4c3b;
+            font-size: 3rem;
+            font-weight: 600;
+            width: 80px;
+            height: 80px;
+            border-radius: 40px 15px 40px 15px;
+            box-shadow: 0 12px 0 #cfa392, 0 5px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .btn:active {
+            transform: translateY(8px);
+            box-shadow: 0 4px 0 #cfa392;
+        }
+
+        .btn:hover {
+            background: #ffeade;
+        }
+
+        /* botão reset opcional – pequeno e discreto */
+        .reset {
+            background: #ddd0c9;
+            color: #5f4b3e;
+            font-size: 1.1rem;
+            width: auto;
+            height: auto;
+            padding: 0.6rem 1.8rem;
+            border-radius: 30px;
+            box-shadow: 0 6px 0 #b7a094;
+            margin-top: 2rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .reset:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b7a094;
+        }
+
+        .reset:hover {
+            background: #e6d8d0;
+        }
+
+        footer {
+            margin-top: 2rem;
+            color: #b9a089;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🍰 contador</h1>
+        <div class="contador" id="contador">0</div>
+        <div class="botoes">
+            <button class="btn" id="aumentar">+</button>
+            <button class="btn" id="diminuir">–</button>
+        </div>
+        <!-- Botão extra para zerar (opcional, mas útil) -->
+        <button class="btn reset" id="resetar">zerar</button>
+        <footer>seus cliques ficam salvos ✨</footer>
+    </div>
+
+    <script>
+        // Elementos da página
+        const contadorElement = document.getElementById('contador');
+        const btnAumentar = document.getElementById('aumentar');
+        const btnDiminuir = document.getElementById('diminuir');
+        const btnResetar = document.getElementById('resetar');
+
+        // Chave para salvar no localStorage
+        const STORAGE_KEY = 'contadorBonitinho';
+
+        // Função para carregar o valor salvo (ou 0 se não existir)
+        function carregarContador() {
+            const salvo = localStorage.getItem(STORAGE_KEY);
+            return salvo !== null ? parseInt(salvo, 10) : 0;
+        }
+
+        // Função para atualizar o número na tela E salvar
+        function atualizarContador(novoValor) {
+            // Garantir que é número inteiro
+            novoValor = Math.floor(novoValor);
+            contadorElement.textContent = novoValor;
+            localStorage.setItem(STORAGE_KEY, novoValor);
+        }
+
+        // Inicializar com o valor salvo
+        let contador = carregarContador();
+        contadorElement.textContent = contador;
+
+        // Eventos dos botões
+        btnAumentar.addEventListener('click', () => {
+            contador++;
+            atualizarContador(contador);
+        });
+
+        btnDiminuir.addEventListener('click', () => {
+            contador--;
+            atualizarContador(contador);
+        });
+
+        // Botão reset (opcional)
+        btnResetar.addEventListener('click', () => {
+            contador = 0;
+            atualizarContador(contador);
+        });
+    </script>
+</body>
+</html>
